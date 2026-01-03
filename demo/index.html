@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button data-modal class="btn">Open Modal</button>
+
+    <div class="modal hide">
+        <div class="modal__content">
+            <span data-close class="modal__close">&times;</span>
+            <h2>Modal Window</h2>
+            <p>This is a reusable modal window component.</p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initModal } from '../src/modal.js';
+
+        initModal({
+            modalSelector: '.modal',
+            triggerSelector: '[data-modal]',
+            closeSelector: '[data-close]',
+            autoOpen: 5000
+        });
+    </script>
+
+</body>
+</html>
